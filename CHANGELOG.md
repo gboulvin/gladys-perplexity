@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
 ### Added
 
 - Perplexity AI provider (manifest type `ai`): Gladys chat completion requests are answered by the Perplexity API with built-in web search, sources appended to the answer.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather example, scene triggers, scene actions and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-perplexity/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-perplexity/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-perplexity/releases/tag/v1.1.0
