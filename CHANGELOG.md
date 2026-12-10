@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Perplexity integration, created from the Gladys JavaScript template.
+- Perplexity AI provider (manifest type `ai`): Gladys chat completion requests are answered by the Perplexity API with built-in web search, sources appended to the answer.
+- Configuration: API key, model, fast model for the intent router, search recency and temperature.
+- Descriptions and manifest texts in English, French, German and Spanish; documentation in the same four languages.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The template demo devices, weather example, scene triggers, scene actions and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-perplexity/commits/main
