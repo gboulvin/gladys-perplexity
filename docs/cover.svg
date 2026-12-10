@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#13343b"/>
+  <circle cx="400" cy="200" r="95" fill="none" stroke="#20b8cd" stroke-width="14"/>
+  <line x1="468" y1="268" x2="540" y2="340" stroke="#20b8cd" stroke-width="18" stroke-linecap="round"/>
+  <path d="M400 130 V270 M330 200 H470 M350 150 L450 250 M450 150 L350 250" stroke="#f3f3ee" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <text x="400" y="440" font-family="DejaVu Sans, Arial, sans-serif" font-size="82" font-weight="bold" fill="#f3f3ee" text-anchor="middle">Perplexity</text>
+  <text x="400" y="490" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" fill="#20b8cd" text-anchor="middle">Web search answers</text>
+</svg>

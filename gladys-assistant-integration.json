@@ -1,179 +1,180 @@
 {
   "manifest_version": 1,
-  "type": "device",
+  "type": "ai",
   "name": "Perplexity",
   "description": {
-    "en": "Réponses avec recherche web intégrée (actualités, horaires)",
-    "fr": "Intégration Perplexity pour Gladys Assistant.",
-    "de": "Perplexity-Integration für Gladys Assistant.",
-    "es": "Integración de Perplexity para Gladys Assistant."
+    "en": "Answers with built-in web search: news, opening hours and more",
+    "fr": "Réponses avec recherche web intégrée : actualités, horaires et plus",
+    "de": "Antworten mit integrierter Websuche: Nachrichten, Öffnungszeiten u. a.",
+    "es": "Respuestas con búsqueda web integrada: noticias, horarios y más"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-perplexity:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-perplexity/main/cover.png",
   "categories": ["assistants"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create an API key in your Perplexity account, paste it below, then select this integration as the AI provider in Gladys. Every AI request, with its messages and device states, is sent to Perplexity.",
+        "fr": "Créez une clé d'API dans votre compte Perplexity, collez-la ci-dessous, puis sélectionnez cette intégration comme fournisseur d'IA dans Gladys. Chaque requête d'IA, avec ses messages et états d'appareils, est envoyée à Perplexity.",
+        "de": "Erstellen Sie in Ihrem Perplexity-Konto einen API-Schlüssel, fügen Sie ihn unten ein und wählen Sie diese Integration in Gladys als KI-Anbieter. Jede KI-Anfrage samt Nachrichten und Gerätezuständen wird an Perplexity gesendet.",
+        "es": "Cree una clave de API en su cuenta de Perplexity, péguela abajo y seleccione esta integración como proveedor de IA en Gladys. Cada solicitud de IA, con sus mensajes y estados de dispositivos, se envía a Perplexity."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://docs.perplexity.ai/",
+          "label": {
+            "en": "Perplexity API documentation",
+            "fr": "Documentation de l'API Perplexity",
+            "de": "Perplexity-API-Dokumentation",
+            "es": "Documentación de la API de Perplexity"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "key": "api_key",
+      "type": "secret",
+      "label": { "en": "API key", "fr": "Clé d'API", "de": "API-Schlüssel", "es": "Clave de API" },
+      "placeholder": { "en": "pplx-...", "fr": "pplx-...", "de": "pplx-...", "es": "pplx-..." },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "model",
+      "type": "string",
+      "label": {
+        "en": "Model",
+        "fr": "Modèle",
+        "de": "Modell",
+        "es": "Modelo"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Perplexity model used to answer (sonar, sonar-pro, sonar-reasoning-pro...).",
+        "fr": "Modèle Perplexity utilisé pour répondre (sonar, sonar-pro, sonar-reasoning-pro...).",
+        "de": "Perplexity-Modell für die Antworten (sonar, sonar-pro, sonar-reasoning-pro...).",
+        "es": "Modelo de Perplexity usado para responder (sonar, sonar-pro, sonar-reasoning-pro...)."
+      },
+      "placeholder": { "en": "sonar", "fr": "sonar", "de": "sonar", "es": "sonar" },
+      "required": false,
+      "default": "sonar"
     },
     {
-      "key": "unit",
+      "key": "fast_model",
+      "type": "string",
+      "label": {
+        "en": "Fast model",
+        "fr": "Modèle rapide",
+        "de": "Schnelles Modell",
+        "es": "Modelo rápido"
+      },
+      "description": {
+        "en": "Model for the intent router, which runs before every chat turn and must be quick.",
+        "fr": "Modèle du routeur d'intentions, exécuté avant chaque message du chat : il doit être rapide.",
+        "de": "Modell für den Intent-Router, der vor jeder Chat-Runde läuft und schnell sein muss.",
+        "es": "Modelo del enrutador de intenciones, que se ejecuta antes de cada turno del chat y debe ser rápido."
+      },
+      "placeholder": { "en": "sonar", "fr": "sonar", "de": "sonar", "es": "sonar" },
+      "required": false,
+      "default": "sonar"
+    },
+    {
+      "key": "search_recency",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "label": {
+        "en": "Search recency",
+        "fr": "Fraîcheur de la recherche",
+        "de": "Aktualität der Suche",
+        "es": "Antigüedad de la búsqueda"
+      },
+      "description": {
+        "en": "Only use web pages published within this period.",
+        "fr": "N'utiliser que les pages web publiées sur cette période.",
+        "de": "Nur Webseiten aus diesem Zeitraum verwenden.",
+        "es": "Usar solo páginas web publicadas en este período."
+      },
       "required": false,
-      "default": "celsius",
+      "default": "any",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
-      "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
-    }
-  ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
-  "scene_triggers": [
-    {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
-      "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
-      },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "value": "any",
+          "label": { "en": "Any time", "fr": "Sans limite", "de": "Beliebig", "es": "Sin límite" }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
-        }
-      ],
-      "variables": [
+          "value": "hour",
+          "label": {
+            "en": "Last hour",
+            "fr": "Dernière heure",
+            "de": "Letzte Stunde",
+            "es": "Última hora"
+          }
+        },
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "value": "day",
+          "label": {
+            "en": "Last day",
+            "fr": "Dernier jour",
+            "de": "Letzter Tag",
+            "es": "Último día"
+          }
+        },
+        {
+          "value": "week",
+          "label": {
+            "en": "Last week",
+            "fr": "Dernière semaine",
+            "de": "Letzte Woche",
+            "es": "Última semana"
+          }
+        },
+        {
+          "value": "month",
+          "label": {
+            "en": "Last month",
+            "fr": "Dernier mois",
+            "de": "Letzter Monat",
+            "es": "Último mes"
+          }
+        },
+        {
+          "value": "year",
+          "label": {
+            "en": "Last year",
+            "fr": "Dernière année",
+            "de": "Letztes Jahr",
+            "es": "Último año"
+          }
         }
       ]
-    }
-  ],
-  "scene_actions": [
+    },
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "temperature",
+      "type": "number",
+      "label": {
+        "en": "Temperature",
+        "fr": "Température",
+        "de": "Temperatur",
+        "es": "Temperatura"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
-        }
-      ]
-    }
-  ],
-  "widgets": [
-    {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Creativity of the answers, from 0 (factual) to 2.",
+        "fr": "Créativité des réponses, de 0 (factuel) à 2.",
+        "de": "Kreativität der Antworten, von 0 (sachlich) bis 2.",
+        "es": "Creatividad de las respuestas, de 0 (factual) a 2."
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "required": false,
+      "default": 0.2,
+      "min": 0,
+      "max": 2
     }
   ]
 }
